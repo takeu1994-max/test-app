@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="はじめて経理・事務を担当する人向けに、受け取った請求書の処理の流れを解説。確認ポイントのチェック表、インボイス登録番号の確かめ方、支払期限の管理、請求書の保存方法まで、現場の例でやさしくまとめました。">
+<title>受け取った請求書の確認ポイント｜経理初心者の請求書処理の基本</title>
+<link rel="canonical" href="https://test-app.kaikeilab.workers.dev/guides/uketori-seikyusho">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="請求・確定申告のかんたんツール">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="受け取った請求書の確認ポイント｜経理初心者の請求書処理の基本">
+<meta property="og:description" content="はじめて経理・事務を担当する人向けに、受け取った請求書の処理の流れを解説。確認ポイントのチェック表、インボイス登録番号の確かめ方、支払期限の管理、請求書の保存方法まで、現場の例でやさしくまとめました。">
+<meta property="og:url" content="https://test-app.kaikeilab.workers.dev/guides/uketori-seikyusho">
+<meta property="og:image" content="https://test-app.kaikeilab.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "受け取った請求書の確認ポイント｜経理初心者の請求書処理の基本",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "inLanguage": "ja",
+  "image": "https://test-app.kaikeilab.workers.dev/og-image.png",
+  "author": { "@type": "Organization", "name": "kaikeilab" },
+  "publisher": { "@type": "Organization", "name": "請求・確定申告のかんたんツール" },
+  "mainEntityOfPage": "https://test-app.kaikeilab.workers.dev/guides/uketori-seikyusho"
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/tools"><img src="/favicon.svg" alt="" width="26" height="26"><span>請求・確定申告のかんたんツール</span></a>
+  <nav class="site-nav" aria-label="サイト内メニュー">
+    <a href="/tools">ツール</a>
+    <a href="/guides" aria-current="page">解説記事</a>
+    <a href="/templates">テンプレート</a>
+  </nav>
+</header>
+<div class="page">
+  <nav aria-label="パンくずリスト">
+    <ol class="crumbs">
+      <li><a href="/tools">ツール一覧</a></li>
+      <li><a href="/guides">解説記事</a></li>
+      <li><span>受け取った請求書の処理</span></li>
+    </ol>
+  </nav>
+
+  <header>
+    <span class="eyebrow">経理・事務の基本</span>
+    <h1>はじめての経理・請求書処理の基本<br>（受け取った請求書の確認ポイント・<br>インボイス番号・支払期限・保存）</h1>
+    <p class="meta">公開日：2026年12月6日　／　はじめて経理・事務を担当する方向け</p>
+    <p class="lead">「取引先から届いた請求書、どこを見て、何をすればいいの？」――はじめて経理や事務を担当すると、最初にとまどうのが<b>受け取った請求書の処理</b>です。この記事では、届いてから保存するまでの流れと、確認したいポイントを、現場でイメージしやすい例でまとめました。</p>
+    <p class="notice"><b>この記事は一般的な考え方の目安です。</b>実際の処理の手順や承認のルールは会社ごとに異なります。社内のルールを優先し、税務上の判断は国税庁などの公式情報、上司や顧問の税理士にご確認ください。</p>
+  </header>
+
+  <nav class="toc" aria-labelledby="toc-title">
+    <b id="toc-title">この記事の内容</b>
+    <ol>
+      <li><a href="#flow">請求書処理の流れ</a></li>
+      <li><a href="#check">受け取った請求書の確認ポイント</a></li>
+      <li><a href="#invoice">インボイス登録番号の確認</a></li>
+      <li><a href="#due">支払期限の管理</a></li>
+      <li><a href="#keep">請求書の保存</a></li>
+      <li><a href="#mistake">よくあるミスと防ぎ方</a></li>
+      <li><a href="#tools">便利なツール</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <section class="site-section" id="flow" aria-labelledby="h-flow">
+      <h2 id="h-flow">1. 請求書処理の流れ</h2>
+      <p>会社によって細かな違いはありますが、受け取った請求書はおおむね次の流れで処理します。</p>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>ステップ</th><th>やること</th></tr></thead>
+          <tbody>
+            <tr><th>① 受け取る</th><td>郵送・メール・取引先のシステムなどで届きます。受け取った日をメモしておきます。</td></tr>
+            <tr><th>② 内容を確認</th><td>発注した内容・金額と合っているか、必要な項目がそろっているかを見ます（次の章）。</td></tr>
+            <tr><th>③ 承認をもらう</th><td>発注した部署の担当者や上司に、内容に間違いがないか確認してもらいます。</td></tr>
+            <tr><th>④ 支払う</th><td>支払期限までに振り込みます。振込データの作成と承認を分けている会社も多いです。</td></tr>
+            <tr><th>⑤ 記録する</th><td>会計ソフトなどに入力します（仕訳）。支払った日や金額を記録します。</td></tr>
+            <tr><th>⑥ 保存する</th><td>請求書をルールに沿って保存します。紙と電子で保存方法が変わります。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="point"><b>ポイント：</b>「確認する人」と「支払う人」を分けておくと、間違いや不正の防止になります。小さな会社でひとりで担当する場合も、支払前に上司に一度見てもらうと安心です。</p>
+    </section>
+
+    <section class="site-section" id="check" aria-labelledby="h-check">
+      <h2 id="h-check">2. 受け取った請求書の確認ポイント</h2>
+      <p>届いた請求書は、<b>発注書・見積書・納品書などと見比べながら</b>確認するのが基本です。</p>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>確認すること</th><th>見るところ</th></tr></thead>
+          <tbody>
+            <tr><th>宛名</th><td>自社あての請求書か。会社名や部署名が正しいか。</td></tr>
+            <tr><th>発行者</th><td>取引のある相手か。会社名・住所・連絡先がいつもと同じか。</td></tr>
+            <tr><th>内容</th><td>品目・数量・単価・対象期間が、発注や納品の内容と合っているか。</td></tr>
+            <tr><th>金額</th><td>小計・消費税・合計の計算が合っているか。見積額との差はないか。</td></tr>
+            <tr><th>消費税</th><td>税率（10%・8%）ごとの金額と消費税額が分かるか。</td></tr>
+            <tr><th>登録番号</th><td>インボイスの登録番号（T＋13桁）が書かれているか（3章）。</td></tr>
+            <tr><th>支払期限</th><td>いつまでに払うか。社内の支払日に間に合うか（4章）。</td></tr>
+            <tr><th>振込先</th><td>銀行名・支店・口座番号・名義が、これまでと変わっていないか。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>現場での確認の例</h3>
+      <p>たとえば、デザイン会社から「11月分 バナー制作 5点 × 20,000円＝100,000円」の請求書が届いたとします。発注のメールを見ると「バナー4点」の依頼でした。この場合は、<b>追加で1点お願いしていなかったか、発注した部署に確認</b>してから進めます。自分だけで判断せず、発注した人に確かめるのが基本です。</p>
+      <p class="point"><b>ポイント：</b>個人のデザイナーやライターなどに原稿料・デザイン料などを払う場合は、支払う側の会社が<b>源泉徴収</b>をする必要があることがあります。対象になる報酬や計算は<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" target="_blank" rel="noopener">国税庁 No.2795</a>で確認できます。源泉徴収税額の目安は<a href="/">逆算電卓</a>でも計算できます。</p>
+    </section>
+
+    <section class="site-section" id="invoice" aria-labelledby="h-invoice">
+      <h2 id="h-invoice">3. インボイス登録番号の確認</h2>
+      <p>インボイス（適格請求書）を発行できるのは、税務署に登録した事業者だけです。登録している事業者の請求書には、<b>「T」から始まる13桁の登録番号</b>が書かれています。</p>
+      <ul class="list">
+        <li><b>番号が書かれているか：</b>インボイスとして受け取るには、登録番号のほか、取引の日付・内容、税率ごとの金額や消費税額などが書かれている必要があります。必要な項目は<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/qa_invoice_mokuji.htm" target="_blank" rel="noopener">国税庁のインボイスQ&amp;A</a>で確認できます。</li>
+        <li><b>番号が正しいか：</b><a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">国税庁 適格請求書発行事業者公表サイト</a>で番号を入れると、登録している事業者の名前などを確かめられます。はじめての取引先は、一度確認しておくと安心です。</li>
+        <li><b>番号がない場合：</b>取引先がインボイスに登録していない（免税事業者など）ことがあります。会社の消費税の計算に影響することがあるため、自分で判断せず、上司や担当の税理士に確認しましょう。</li>
+      </ul>
+      <p class="point"><b>ポイント：</b>登録番号のない請求書でも、経過措置として、消費税の一定割合を差し引けるしくみがあります。この割合は時期によって変わり、2026年10月からは70%とされています。会社の処理方法は、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/index.htm" target="_blank" rel="noopener">国税庁のインボイス制度のページ</a>や担当の税理士に確認しましょう。請求する側（登録していないフリーランス）の考え方は<a href="/guides/menzei-invoice">インボイス未登録の請求書の書き方</a>で解説しています。</p>
+    </section>
+
+    <section class="site-section" id="due" aria-labelledby="h-due">
+      <h2 id="h-due">4. 支払期限の管理</h2>
+      <ul class="list">
+        <li><b>一覧にして見える化：</b>取引先・金額・支払期限を、表計算ソフトなどで一覧にします。支払期限の近い順に並べると、払い忘れを防げます。</li>
+        <li><b>社内の支払日に合わせる：</b>「毎月25日と月末にまとめて振り込む」など、会社の支払日が決まっている場合は、どの支払日で払うかを決めておきます。</li>
+        <li><b>承認に時間がかかる前提で：</b>承認や振込データの作成には日数がかかります。支払期限の数日前には手続きが終わるようにしましょう。</li>
+        <li><b>個人への支払いは期日に注意：</b>フリーランスに仕事を発注した場合、いわゆるフリーランス法により、原則として納品などから60日以内の支払期日を定める必要があります。締め日・支払日の考え方は<a href="/guides/shimebi-site">締め日・支払サイトの基本</a>をご覧ください。</li>
+      </ul>
+    </section>
+
+    <section class="site-section" id="keep" aria-labelledby="h-keep">
+      <h2 id="h-keep">5. 請求書の保存</h2>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>受け取り方</th><th>保存のしかた</th></tr></thead>
+          <tbody>
+            <tr><th>紙で届いた</th><td>紙のまま保存するのが基本です。決まった要件を満たせば、スキャンして電子で保存することもできます。</td></tr>
+            <tr><th>メールやPDFで届いた</th><td>電子取引にあたり、原則として<b>電子データのまま保存</b>する必要があります。印刷して紙だけ残す方法では足りない場合があります。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="list">
+        <li><b>探せるように保存：</b>「日付・取引先・金額」で探せるようにしておくのが基本です。ファイル名に入れる、一覧表をつくるなどの方法があります。</li>
+        <li><b>保存期間：</b>会社（法人）の場合、帳簿や請求書などは原則として7年間（場合によっては10年間）の保存が必要とされています。</li>
+        <li><b>社内ルールを確認：</b>保存する場所やファイル名のルールが決まっていることが多いので、まずは社内の決まりに合わせましょう。</li>
+      </ul>
+      <p class="point"><b>ポイント：</b>電子データの保存方法（電子帳簿保存法）の詳しい要件は、<a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm" target="_blank" rel="noopener">国税庁の電子帳簿保存法のページ</a>で確認できます。</p>
+    </section>
+
+    <section class="site-section" id="mistake" aria-labelledby="h-mistake">
+      <h2 id="h-mistake">6. よくあるミスと防ぎ方</h2>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>よくあるミス</th><th>防ぎ方</th></tr></thead>
+          <tbody>
+            <tr><th>同じ請求書を2回払う</th><td>郵送とメールで同じ請求書が届くことがあります。請求書番号と金額で、支払済みかを確認します。</td></tr>
+            <tr><th>払い忘れ・遅れ</th><td>受け取ったらすぐに一覧へ登録。担当者の机やメールに置いたままにしない。</td></tr>
+            <tr><th>振込先の間違い</th><td>「振込先が変わりました」という連絡は、メールだけで判断せず、いつもの電話番号などで取引先に確認します。</td></tr>
+            <tr><th>金額の違いに気づかない</th><td>発注書や見積書と見比べる。合計だけでなく、単価と数量も確認します。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="point"><b>ポイント：</b>振込先の変更をよそおった<b>なりすましメール</b>による詐欺も起きています。振込先が変わったときは、必ず取引先に別の方法で確認しましょう。</p>
+    </section>
+
+    <section class="site-section" id="tools" aria-labelledby="h-tools">
+      <h2 id="h-tools">7. 便利なツール</h2>
+      <p>このサイトの無料ツールは、登録不要で、入力内容は外部に送信されません。</p>
+      <div class="cta">
+        <a href="/invoice-check"><small>宛名・金額・振込先などをタップで確認</small><b>請求書 記載漏れチェッカー</b></a>
+        <a href="/"><small>源泉徴収税額や差引の支払額を確かめる</small><b>源泉徴収・請求額 逆算電卓</b></a>
+      </div>
+      <p>「請求書 記載漏れチェッカー」は請求書を送る人向けのツールですが、宛名・金額の内訳・消費税・登録番号・支払期限・振込先などの共通の項目は、受け取った請求書の確認の目安としても使えます。</p>
+    </section>
+
+    <section class="site-section" aria-labelledby="h-refs">
+      <h2 id="h-refs">参考（国税庁）</h2>
+      <ul class="refs">
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/index.htm" target="_blank" rel="noopener">インボイス制度について</a></li>
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/qa_invoice_mokuji.htm" target="_blank" rel="noopener">インボイス制度に関するQ&amp;A</a></li>
+        <li><a href="https://www.invoice-kohyo.nta.go.jp/" target="_blank" rel="noopener">適格請求書発行事業者公表サイト</a></li>
+        <li><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm" target="_blank" rel="noopener">電子帳簿保存法関係</a></li>
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" target="_blank" rel="noopener">No.2795 源泉徴収が必要な報酬・料金等とは</a></li>
+      </ul>
+    </section>
+
+    <nav class="next" aria-label="ほかの記事">
+      <a href="/guides/kaisha-suji"><small>あわせて読みたい</small><b>社会人1年目からわかる会社数字の基本（売上・粗利・営業利益の違いとP/Lの読み方）</b></a>
+      <a href="/guides/shimebi-site"><small>あわせて読みたい</small><b>請求書の締め日・支払サイトの基本（「月末締め・翌月末払い」の読み方と入金時期の目安）</b></a>
+      <a href="/guides"><small>解説記事</small><b>記事一覧を見る</b></a>
+    </nav>
+  </article>
+
+  <footer>
+    <ul class="site-links">
+      <li><a href="/tools">ツール一覧</a></li>
+      <li><a href="/guides">解説記事</a></li>
+      <li><a href="/templates">テンプレート</a></li>
+      <li><a href="/about">このサイトについて</a></li>
+      <li><a href="/about#privacy">プライバシーポリシー</a></li>
+      <li><a href="/about#contact">お問い合わせ</a></li>
+    </ul>
+    <p class="must">請求書の処理方法や税務上の扱いは、会社のルールや取引の内容によって異なります。最終的な判断は、国税庁などの公式情報、上司や顧問の税理士等の専門家にご確認ください。</p>
+    <p>この記事は2026年12月時点の情報をもとにした一般的な解説です。法律や制度は改正されることがあります。</p>
+  </footer>
+</div>
+<script src="/site.js" defer></script>
+</body>
+</html>

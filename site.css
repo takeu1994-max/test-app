@@ -157,3 +157,13 @@ a.rel-card:hover, a.rel-card:focus-visible { border-color: var(--accent); }
   .buy-slim-go { font-size: .84rem; }
   .site-header .brand { font-size: .86rem; }
 }
+
+/* 立場から探す（/guides・/tools） */
+.persona { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; list-style: none; padding: 0; }
+.persona a { display: flex; flex-direction: column; gap: 2px; min-height: 64px; padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--text); text-decoration: none; }
+.persona a:hover, .persona a:focus-visible { border-color: var(--accent); }
+.persona b { font-size: .95rem; color: var(--accent); }
+.persona small { font-size: .8rem; color: var(--sub); line-height: 1.5; }
+.cat-h { scroll-margin-top: 16px; margin-top: 28px; font-size: 1.15rem; }
+.cat-lead { color: var(--sub); font-size: .86rem; margin-top: 2px; }
+.cat-more { font-size: .85rem; color: var(--sub); margin-top: 10px; line-height: 1.8; }
