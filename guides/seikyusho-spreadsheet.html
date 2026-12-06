@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google アナリティクス（GA4）：ページ閲覧と操作の種類だけを計測します。入力内容・金額は送信しません（詳しくは /about#privacy） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BQPM8NN4F0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BQPM8NN4F0',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Googleスプレッドシートで請求書を作る手順を、セルの配置例とコピーして使える関数つきで解説。小計・消費税・源泉徴収（100万円超を含む）・差引請求額の自動計算、端数処理、インボイス登録あり・なしの違いもまとめました。">
+<title>請求書をGoogleスプレッドシートで作る方法｜自動計算の関数と記入例</title>
+<link rel="canonical" href="https://test-app.kaikeilab.workers.dev/guides/seikyusho-spreadsheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="カイケイラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="請求書をGoogleスプレッドシートで作る方法｜自動計算の関数と記入例">
+<meta property="og:description" content="Googleスプレッドシートで請求書を作る手順を、セルの配置例とコピーして使える関数つきで解説。小計・消費税・源泉徴収（100万円超を含む）・差引請求額の自動計算、端数処理、インボイス登録あり・なしの違いもまとめました。">
+<meta property="og:url" content="https://test-app.kaikeilab.workers.dev/guides/seikyusho-spreadsheet">
+<meta property="og:image" content="https://test-app.kaikeilab.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "請求書をGoogleスプレッドシートで作る方法｜自動計算の関数と記入例",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "inLanguage": "ja",
+  "image": "https://test-app.kaikeilab.workers.dev/og-image.png",
+  "author": { "@type": "Organization", "name": "kaikeilab" },
+  "publisher": { "@type": "Organization", "name": "カイケイラボ" },
+  "mainEntityOfPage": "https://test-app.kaikeilab.workers.dev/guides/seikyusho-spreadsheet"
+}
+</script>
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ツール一覧",
+      "item": "https://test-app.kaikeilab.workers.dev/tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "解説記事",
+      "item": "https://test-app.kaikeilab.workers.dev/guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "スプレッドシートで請求書を作る",
+      "item": "https://test-app.kaikeilab.workers.dev/guides/seikyusho-spreadsheet"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/tools"><img src="/favicon.svg" alt="" width="26" height="26"><span>カイケイラボ</span></a>
+  <nav class="site-nav" aria-label="サイト内メニュー">
+    <a href="/tools">ツール</a>
+    <a href="/guides" aria-current="page">解説記事</a>
+    <a href="/templates">テンプレート</a>
+  </nav>
+</header>
+<div class="page">
+  <nav aria-label="パンくずリスト">
+    <ol class="crumbs">
+      <li><a href="/tools">ツール一覧</a></li>
+      <li><a href="/guides">解説記事</a></li>
+      <li><span>スプレッドシートで請求書を作る</span></li>
+    </ol>
+  </nav>
+
+  <header>
+    <span class="eyebrow">はじめての方向け 解説</span>
+    <h1>請求書をGoogleスプレッドシートで作る方法<br>（自動計算の関数と記入例）</h1>
+    <p class="meta">公開日：2026年12月6日　／　フリーランス・副業・個人事業主の方向け</p>
+    <p class="lead">無料のGoogleスプレッドシートでも、計算ミスのない請求書は作れます。この記事では、請求書に入れる項目、セルの配置例、そのままコピーして使える関数（小計・消費税・源泉徴収・差引請求額）を、計算例と一緒に順番に説明します。</p>
+    <p class="notice"><b>この記事は一般的な考え方の目安です。</b>源泉徴収が必要かどうか、インボイスとして必要な記載事項、税額などの最終的な判断は、国税庁などの公式情報、取引先との契約内容、税理士等の専門家にご確認ください。</p>
+  </header>
+
+  <nav class="toc" aria-labelledby="toc-title">
+    <b id="toc-title">この記事の内容</b>
+    <ol>
+      <li><a href="#summary">結論：作り方の全体像</a></li>
+      <li><a href="#items">請求書に入れる項目（インボイス登録あり・なし）</a></li>
+      <li><a href="#layout">セルの配置例</a></li>
+      <li><a href="#formulas">コピーして使える関数</a></li>
+      <li><a href="#examples">計算例で確かめる</a></li>
+      <li><a href="#gensen">源泉徴収と端数処理の注意点</a></li>
+      <li><a href="#send">送る前の確認とPDF化</a></li>
+      <li><a href="#choose">自作とテンプレート、どちらを選ぶ？</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <!-- 1. 結論 -->
+    <section class="site-section" id="summary" aria-labelledby="h-summary">
+      <h2 id="h-summary">1. 結論：作り方の全体像</h2>
+      <p>スプレッドシートの請求書は、<b>「項目を並べる → 明細の金額を数量×単価で出す → 小計から差引請求額までを関数で計算する」</b>の3段階で作れます。金額を手で打ち込まず、関数で計算させるのがミスを防ぐいちばんのコツです。</p>
+      <ol class="list">
+        <li><b>項目を並べる：</b>宛名・発行日・請求番号・発行者・明細・振込先など（<a href="#items">2章</a>）。</li>
+        <li><b>セルの場所を決める：</b>あとで関数が参照するので、配置を先に決めます（<a href="#layout">3章</a>）。</li>
+        <li><b>関数を入れる：</b>小計 → 消費税 → 合計 → 源泉徴収税額 → 差引請求額の順に計算します（<a href="#formulas">4章</a>）。</li>
+        <li><b>答え合わせをして送る：</b>電卓で金額を確かめ、記載漏れを確認してからPDFにします（<a href="#send">7章</a>）。</li>
+      </ol>
+      <p class="point"><b>ポイント：</b>源泉徴収は<b>すべての報酬にかかるわけではありません</b>。報酬の種類や支払う側によって、必要な場合と不要な場合があります。この記事の関数では「あり／なし」を切り替えられるようにしています（<a href="#gensen">6章</a>）。</p>
+    </section>
+
+    <!-- 2. 項目 -->
+    <section class="site-section" id="items" aria-labelledby="h-items">
+      <h2 id="h-items">2. 請求書に入れる項目（インボイス登録あり・なし）</h2>
+      <p>請求書に決まった書式はありませんが、相手が「誰から・何の代金を・いくら・いつまでに払えばよいか」をすぐ分かることが大切です。一般的には次の項目を入れます。</p>
+      <div class="table-wrap">
+        <table class="t lbl">
+          <thead><tr><th>項目</th><th>書き方のポイント</th></tr></thead>
+          <tbody>
+            <tr><th>宛名</th><td>会社あては「〇〇株式会社 御中」、個人あては「〇〇 様」。</td></tr>
+            <tr><th>発行日・番号</th><td>発行した日付と、自分で管理する請求番号（例：INV-202612-001）。</td></tr>
+            <tr><th>件名</th><td>「Webサイト制作費（12月分）」など、何の請求か分かるように。</td></tr>
+            <tr><th>発行者</th><td>氏名または屋号、住所、連絡先。インボイス登録をしている場合は登録番号も。</td></tr>
+            <tr><th>明細</th><td>取引日、内容、数量、単価、金額。</td></tr>
+            <tr><th>金額の計算</th><td>小計、消費税、合計。源泉徴収がある取引では、源泉徴収税額と差引請求額。</td></tr>
+            <tr><th>振込先・期限</th><td>銀行名・支店名・口座の種類・番号・名義（カナ）と支払期限。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>インボイス登録あり・なしの違い</h3>
+      <p>インボイス（適格請求書発行事業者）に登録している人が適格請求書として発行する場合は、国税庁が定める記載事項をすべて入れる必要があります。登録していない人は登録番号を書けないため、書き方が少し変わります。</p>
+      <div class="table-wrap">
+        <table class="t lbl">
+          <thead><tr><th>項目</th><th>登録している</th><th>登録していない</th></tr></thead>
+          <tbody>
+            <tr><th>登録番号</th><td>必ず記載（T＋13桁）</td><td>書かない（番号がないため）</td></tr>
+            <tr><th>税率ごとの合計と税率</th><td>記載が必要（例：10%対象 160,000円）</td><td>決まりはないが、分けて書くと分かりやすい</td></tr>
+            <tr><th>税率ごとの消費税額</th><td>記載が必要（端数処理は1枚につき税率ごとに1回）</td><td>消費税の書き方は<a href="/guides/menzei-invoice">こちらの記事</a>で解説</td></tr>
+            <tr><th>相手の名称</th><td>記載が必要</td><td>宛名として書くのが一般的</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>適格請求書の記載事項は、①発行者の氏名または名称と登録番号、②取引年月日、③取引内容（軽減税率の対象品目がある場合はその旨）、④税率ごとに区分して合計した金額と適用税率、⑤税率ごとに区分した消費税額等、⑥書類を受け取る事業者の氏名または名称、とされています（<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm" target="_blank" rel="noopener">国税庁 No.6625</a>）。</p>
+      <p class="point"><b>ポイント：</b>この記事の配置例は、フリーランスの請求で多い「消費税10%だけ」の場合です。軽減税率（8%）の品目もある場合は、税率ごとに小計と消費税額を分ける必要があります。</p>
+    </section>
+
+    <!-- 3. 配置 -->
+    <section class="site-section" id="layout" aria-labelledby="h-layout">
+      <h2 id="h-layout">3. セルの配置例</h2>
+      <p>新しいスプレッドシートを開き、次のように入力します。4章の関数はこの配置を前提にしているので、まずは同じ場所に作るのがおすすめです（慣れたら自由に動かしてかまいません。そのときは関数のセル番地も合わせて変えます）。</p>
+      <div class="table-wrap">
+        <table class="t lbl">
+          <thead><tr><th>セル</th><th>入れるもの</th><th>入力例</th></tr></thead>
+          <tbody>
+            <tr><th>A1</th><td>タイトル</td><td>請求書</td></tr>
+            <tr><th>A3〜A9</th><td>見出し（宛名・発行日・請求番号・件名・発行者・登録番号・源泉徴収）</td><td>宛名</td></tr>
+            <tr><th>B3〜B8</th><td>それぞれの内容</td><td>〇〇株式会社 御中</td></tr>
+            <tr><th>B9</th><td>源泉徴収の「あり／なし」</td><td>あり</td></tr>
+            <tr><th>A11〜E11</th><td>明細の見出し</td><td>日付・内容・数量・単価・金額</td></tr>
+            <tr><th>A12〜D16</th><td>明細（5行分）</td><td>12/10・デザイン制作・1・150000</td></tr>
+            <tr><th>E12〜E16</th><td>明細の金額（関数）</td><td>自動で計算</td></tr>
+            <tr><th>D18〜D22</th><td>見出し（小計・消費税・合計・源泉徴収税額・差引請求額）</td><td>小計（10%対象・税抜）</td></tr>
+            <tr><th>E18〜E22</th><td>計算結果（関数）</td><td>自動で計算</td></tr>
+            <tr><th>A24〜</th><td>振込先・支払期限・備考</td><td>〇〇銀行 〇〇支店 普通 1234567</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>インボイス登録をしていない場合は、登録番号の行（A8・B8）を空欄のままにしておけば大丈夫です。4章の関数はそのまま使えます。</p>
+      <h3>B9を「あり／なし」のプルダウンにする</h3>
+      <p>B9を選んで、メニューの「データ」→「データの入力規則」からルールを追加し、条件を「プルダウン」にして「あり」「なし」を登録します。手で入力するより打ち間違いを防げます（メニューの名前は変わることがあります）。</p>
+    </section>
+
+    <!-- 4. 関数 -->
+    <section class="site-section" id="formulas" aria-labelledby="h-formulas">
+      <h2 id="h-formulas">4. コピーして使える関数</h2>
+      <p>それぞれのセルに、下の関数をコピーして貼り付けます。「＝」から始まる1行が1つのセルの中身です。</p>
+
+      <h3>明細の金額（E12に入れて、E16までコピー）</h3>
+      <div class="code-box">
+        <div class="code-head"><span>E12</span><button type="button" class="copy-code" data-copy="f-e12">コピー</button></div>
+        <pre id="f-e12">=IF(D12="","",ROUND(C12*D12,0))</pre>
+      </div>
+      <p>単価が空欄の行は何も表示せず、入力があれば「数量×単価」を計算します。数量に小数（1.5時間など）を使っても、金額は1円単位にそろえます。</p>
+
+      <h3>小計（E18）</h3>
+      <div class="code-box">
+        <div class="code-head"><span>E18</span><button type="button" class="copy-code" data-copy="f-e18">コピー</button></div>
+        <pre id="f-e18">=SUM(E12:E16)</pre>
+      </div>
+
+      <h3>消費税（E19）</h3>
+      <div class="code-box">
+        <div class="code-head"><span>E19</span><button type="button" class="copy-code" data-copy="f-e19">コピー</button></div>
+        <pre id="f-e19">=ROUNDDOWN(E18*0.1,0)</pre>
+      </div>
+      <p>小計に10%をかけ、1円未満を切り捨てます。<b>明細ごとに消費税を計算して足すのではなく、小計にまとめてから1回だけ計算</b>するのがポイントです（理由は<a href="#rounding">6章</a>）。四捨五入にしたい場合は ROUNDDOWN を ROUND に、切り上げなら ROUNDUP に変えます。消費税を請求しない取引では、E19を0にします。</p>
+
+      <h3>合計（E20）</h3>
+      <div class="code-box">
+        <div class="code-head"><span>E20</span><button type="button" class="copy-code" data-copy="f-e20">コピー</button></div>
+        <pre id="f-e20">=E18+E19</pre>
+      </div>
+
+      <h3>源泉徴収税額（E21）</h3>
+      <div class="code-box">
+        <div class="code-head"><span>E21</span><button type="button" class="copy-code" data-copy="f-e21">コピー</button></div>
+        <pre id="f-e21">=IF(B9="あり",IF(E18&lt;=1000000,ROUNDDOWN(E18*0.1021,0),ROUNDDOWN((E18-1000000)*0.2042,0)+102100),0)</pre>
+      </div>
+      <p>B9が「あり」のときだけ計算します。対象額が100万円以下なら10.21%、100万円を超えるなら「（対象額−100万円）×20.42%＋102,100円」で、1円未満は切り捨てです。</p>
+      <p>ここでは<b>税抜の小計（E18）</b>を対象にしています。これは、この請求書が報酬と消費税額を分けて書いているためです。消費税を分けずに税込の金額だけを書く場合は、E18の部分をE20に変えます（<a href="#gensen">6章</a>）。</p>
+
+      <h3>差引請求額（E22）</h3>
+      <div class="code-box">
+        <div class="code-head"><span>E22</span><button type="button" class="copy-code" data-copy="f-e22">コピー</button></div>
+        <pre id="f-e22">=E20-E21</pre>
+      </div>
+      <p>実際に振り込まれる予定の金額です。源泉徴収が「なし」のときは合計と同じ金額になります。</p>
+      <p class="point"><b>ポイント：</b>金額のセルは、メニューの「表示形式」→「数字」で「数値」や「通貨」を選ぶと、3けたごとのカンマが付いて読みやすくなります。関数を入れたセル（E12〜E22）は色を変えておくと、うっかり上書きするのを防げます。</p>
+    </section>
+
+    <!-- 5. 計算例 -->
+    <section class="site-section" id="examples" aria-labelledby="h-examples">
+      <h2 id="h-examples">5. 計算例で確かめる</h2>
+      <p>関数を入れたら、次の例と同じ数字を入れて、結果が一致するか確かめましょう（どちらも源泉徴収「あり」、消費税10%、端数は切り捨て）。</p>
+      <div class="table-wrap">
+        <table class="t lbl">
+          <thead><tr><th>項目</th><th>例1：16万円</th><th>例2：120万円</th></tr></thead>
+          <tbody>
+            <tr><th>明細</th><td>制作 150,000円<br>修正 5,000円×2</td><td>制作 1,200,000円</td></tr>
+            <tr><th>小計</th><td class="num">160,000円</td><td class="num">1,200,000円</td></tr>
+            <tr><th>消費税</th><td class="num">16,000円</td><td class="num">120,000円</td></tr>
+            <tr><th>合計</th><td class="num">176,000円</td><td class="num">1,320,000円</td></tr>
+            <tr><th>源泉徴収</th><td class="num">16,336円</td><td class="num">142,940円</td></tr>
+            <tr><th>差引請求額</th><td class="num">159,664円</td><td class="num">1,177,060円</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="formula" role="note">
+        <div><b>例1の源泉徴収：</b>160,000 × 10.21% ＝ 16,336円</div>
+        <div><b>例2の源泉徴収：</b>（1,200,000 − 1,000,000）× 20.42% ＋ 102,100 ＝ 40,840 ＋ 102,100 ＝ 142,940円</div>
+      </div>
+      <h3>端数が出る例</h3>
+      <p>小計が12,345円の場合、消費税は 12,345 × 10% ＝ 1,234.5円 → <b>1,234円</b>（切り捨て）、源泉徴収税額は 12,345 × 10.21% ＝ 1,260.4245円 → <b>1,260円</b>（切り捨て）、差引請求額は 13,579 − 1,260 ＝ <b>12,319円</b>になります。</p>
+      <p class="point"><b>ポイント：</b>自分の金額で答え合わせしたいときは、<a href="/">源泉徴収・請求額 逆算電卓</a>に小計（税抜の報酬額）を入れると、消費税・源泉徴収税額・振込額をすぐ確認できます。スプレッドシートと電卓の結果が同じなら、関数は正しく入っています。</p>
+    </section>
+
+    <!-- 6. 源泉徴収と端数 -->
+    <section class="site-section" id="gensen" aria-labelledby="h-gensen">
+      <h2 id="h-gensen">6. 源泉徴収と端数処理の注意点</h2>
+      <h3>源泉徴収が必要かは「報酬の種類」と「支払う側」で決まる</h3>
+      <p>源泉徴収の対象になるのは、原稿料、デザイン料、講演料、弁護士・税理士などへの報酬など、<b>法律で決められた種類の報酬・料金</b>です（<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm" target="_blank" rel="noopener">国税庁 No.2792</a>）。同じWeb・IT系の仕事でも、内容によって対象になるものとならないものがあります。</p>
+      <p>また、支払う側が個人で、給与を支払っていない場合などは、源泉徴収をしなくてよいとされています（<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2793.htm" target="_blank" rel="noopener">国税庁 No.2793</a>）。つまり、<b>10.21%をすべての請求に当てはめるのは誤り</b>です。源泉徴収されるかどうかは、取引を始めるときに取引先へ確認し、B9の「あり／なし」で切り替えましょう。</p>
+
+      <h3>100万円を超える場合の計算</h3>
+      <p>1回に支払われる金額のうち、100万円を超える部分は税率が20.42%になります。「100万円以下：対象額×10.21%」「100万円超：（対象額−100万円）×20.42%＋102,100円」です（<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" target="_blank" rel="noopener">国税庁 No.2795</a>）。102,100円は、100万円×10.21%の金額です。</p>
+
+      <h3>消費税を分けて書くと、税抜の金額が対象になる</h3>
+      <p>源泉徴収の対象額は、原則として消費税を含めた金額です。ただし、請求書などで<b>報酬の金額と消費税の額がはっきり区分されている場合は、報酬の金額（税抜）だけを対象にしてよい</b>とされています（国税庁 No.2795）。この取扱いは、インボイス登録をしていない人が出す請求書でも同じと国税庁が示しています（<a href="https://www.nta.go.jp/law/tsutatsu/kobetsu/shotoku/gensen/111209/01.htm" target="_blank" rel="noopener">インボイス制度開始後の報酬・料金等に対する源泉徴収</a>）。</p>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>例：報酬100,000円＋消費税10,000円</th><th>源泉徴収税額</th><th>差引請求額</th></tr></thead>
+          <tbody>
+            <tr><td>分けて書く（税抜100,000円が対象）</td><td class="num">10,210円</td><td class="num">99,790円</td></tr>
+            <tr><td>分けない（税込110,000円が対象）</td><td class="num">11,231円</td><td class="num">98,769円</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>交通費を明細に入れる場合</h3>
+      <p>報酬と一緒に受け取る交通費や宿泊費は、国税庁の案内では<b>原則として報酬に含めて源泉徴収の対象</b>とされています。取引先が交通機関やホテルに直接支払う場合などは例外があります（国税庁 No.2792）。この記事の配置例のように交通費を明細の1行として入れると、小計に含まれ、消費税と源泉徴収の計算にも入ります。たとえば例1に交通費3,520円を加えると、小計163,520円、源泉徴収税額16,695円です。立替金として分けて精算する場合の書き方は<a href="/guides/tatekae-kotsuhi">交通費・立替金の請求書の書き方</a>で解説しています。</p>
+
+      <h3 id="rounding">端数処理のルール</h3>
+      <ul class="list">
+        <li><b>源泉徴収税額：</b>計算して出た1円未満の端数は切り捨てます。</li>
+        <li><b>消費税（インボイス）：</b>1円未満の端数処理は、<b>1枚の請求書につき、税率ごとに1回</b>とされています。明細ごとに端数処理した消費税を合計する方法は認められていません（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf" target="_blank" rel="noopener">国税庁 インボイスQ&amp;A 問57</a>）。切り捨て・四捨五入・切り上げのどれにするかは選べます。</li>
+      </ul>
+
+      <h3>2027年1月からの「防衛特別所得税」について</h3>
+      <p>2027年（令和9年）1月1日以後に支払われる報酬からは、源泉徴収される税金が「所得税・防衛特別所得税・復興特別所得税」の3つになります。ただし、復興特別所得税の率が下がるため、<b>報酬・料金の合計の率は10.21%（100万円を超える部分は20.42%）のまま</b>と国税庁は案内しています。つまり、この記事の関数は2027年以降もそのまま使える見込みです。最新の情報は<a href="https://www.nta.go.jp/publication/pamph/pdf/0026005-024_02.pdf" target="_blank" rel="noopener">国税庁「防衛特別所得税及び復興特別所得税の源泉徴収のあらまし」</a>でご確認ください。</p>
+    </section>
+
+    <!-- 7. 送る前 -->
+    <section class="site-section" id="send" aria-labelledby="h-send">
+      <h2 id="h-send">7. 送る前の確認とPDF化</h2>
+      <p>請求書ができたら、送る前に次の3つを確認します。</p>
+      <ol class="list">
+        <li><b>金額の答え合わせ：</b>小計を<a href="/">逆算電卓</a>に入れて、消費税・源泉徴収税額・振込額が同じになるか確かめます。</li>
+        <li><b>記載漏れの確認：</b><a href="/invoice-check">請求書 記載漏れチェッカー</a>で、宛名・登録番号・税率ごとの金額・振込先などが入っているかをチェックします。</li>
+        <li><b>PDFにして送る：</b>スプレッドシートのままではなくPDFにして送るのが一般的です。iPhone・iPadでのPDF化の手順やメール文例は<a href="/guides/okurikata">請求書の送り方</a>でまとめています。</li>
+      </ol>
+      <div class="cta">
+        <a href="/"><small>金額を答え合わせする</small><b>源泉徴収・請求額 逆算電卓</b></a>
+        <a href="/invoice-check"><small>送る前に確認する</small><b>請求書 記載漏れチェッカー</b></a>
+      </div>
+      <p>どちらも無料・登録不要で、入力内容は外部に送信されません。</p>
+    </section>
+
+    <!-- 8. 自作かテンプレートか -->
+    <section class="site-section" id="choose" aria-labelledby="h-choose">
+      <h2 id="h-choose">8. 自作とテンプレート、どちらを選ぶ？</h2>
+      <p>請求の件数が少なく、毎回同じ形で出せるなら、この記事の方法で作った自作の請求書で十分です。一方で、取引先によって消費税や源泉徴収の条件が変わる、見積書も同じ形で作りたい、という場合は、作り込み済みのテンプレートを使うと手間を減らせます。</p>
+      <div class="table-wrap">
+        <table class="t lbl">
+          <thead><tr><th>比べる点</th><th>自作（この記事）</th><th>有料テンプレート</th></tr></thead>
+          <tbody>
+            <tr><th>費用</th><td>無料</td><td>有料（価格は販売ページで確認）</td></tr>
+            <tr><th>準備</th><td>項目・関数・書式を自分で用意</td><td>入力欄に書き込むだけ</td></tr>
+            <tr><th>条件の切り替え</th><td>関数を自分で書き換える</td><td>消費税あり・なし、源泉徴収あり・なし、対象額の税抜・税込をプルダウンで切り替え</td></tr>
+            <tr><th>交通費などの立替金</th><td>明細の行を工夫する</td><td>報酬と分けて記載し、源泉徴収に含めるかを選べる</td></tr>
+            <tr><th>見積書</th><td>別に作る</td><td>請求書・見積書の2種類</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>テンプレートの内容は、<a href="/templates#compare">無料ツールとテンプレートの違い</a>でも比べられます。</p>
+      <aside class="promo-box" data-product="p1" data-lead="この記事で紹介した計算（消費税・源泉徴収・差引の請求額）を組み込み済みの、請求書・見積書のスプレッドシートテンプレートです。"></aside>
+    </section>
+
+    <section class="site-section" aria-labelledby="h-refs">
+      <h2 id="h-refs">参考（国税庁）</h2>
+      <ul class="refs">
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm" target="_blank" rel="noopener">No.2792 源泉徴収が必要な報酬・料金等とは</a></li>
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2793.htm" target="_blank" rel="noopener">No.2793 報酬・料金等の源泉徴収義務者</a></li>
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" target="_blank" rel="noopener">No.2795 原稿料や講演料等を支払ったとき</a></li>
+        <li><a href="https://www.nta.go.jp/law/tsutatsu/kobetsu/shotoku/gensen/111209/01.htm" target="_blank" rel="noopener">インボイス制度開始後の報酬・料金等に対する源泉徴収</a></li>
+        <li><a href="https://www.nta.go.jp/publication/pamph/pdf/0026005-024_02.pdf" target="_blank" rel="noopener">防衛特別所得税及び復興特別所得税の源泉徴収のあらまし</a></li>
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm" target="_blank" rel="noopener">No.6625 適格請求書等の記載事項</a></li>
+        <li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf" target="_blank" rel="noopener">インボイスQ&amp;A 問57（適格請求書に記載する消費税額等の端数処理）</a></li>
+      </ul>
+    </section>
+
+    <div class="share" data-share></div>
+
+    <nav class="next" aria-label="ほかの記事">
+      <a href="/guides/gensen-invoice"><small>あわせて読みたい</small><b>はじめてでも分かる 源泉徴収と請求書の書き方</b></a>
+      <a href="/guides/tatekae-kotsuhi"><small>あわせて読みたい</small><b>交通費・立替金を請求書に書くときの書き方と源泉徴収の注意点</b></a>
+      <a href="/guides/menzei-invoice"><small>あわせて読みたい</small><b>インボイス未登録（免税事業者）のフリーランスが請求書を出すときの書き方</b></a>
+      <a href="/guides/okurikata"><small>あわせて読みたい</small><b>請求書の送り方（PDF化・メール文例・ファイル名・控えの保存）</b></a>
+      <a href="/guides"><small>解説記事</small><b>記事一覧を見る</b></a>
+    </nav>
+  </article>
+
+  <footer>
+    <ul class="site-links">
+      <li><a href="/tools">ツール一覧</a></li>
+      <li><a href="/guides">解説記事</a></li>
+      <li><a href="/templates">テンプレート</a></li>
+      <li><a href="/about">このサイトについて</a></li>
+      <li><a href="/about#privacy">プライバシーポリシー</a></li>
+      <li><a href="/about#contact">お問い合わせ</a></li>
+    </ul>
+    <p class="must">最終的な判断や記載内容・税額は、国税庁などの公式情報、取引先との契約内容、または税理士等の専門家にご確認ください。</p>
+    <p>この記事は2026年12月時点の情報をもとにした一般的な解説です。税制やGoogleスプレッドシートの画面は変わることがあります。</p>
+  </footer>
+</div>
+<script>
+// 関数のコピーボタン（コピーした内容はどこにも送信しません）
+document.querySelectorAll(".copy-code").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var text = document.getElementById(b.getAttribute("data-copy")).textContent;
+    var done = function () { b.textContent = "コピーしました"; setTimeout(function () { b.textContent = "コピー"; }, 1800); };
+    var fallback = function () {
+      var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { b.textContent = "長押しでコピーしてください"; }
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+});
+</script>
+<script src="/site.js" defer></script>
+</body>
+</html>

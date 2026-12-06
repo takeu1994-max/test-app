@@ -116,3 +116,19 @@ footer .must { color: var(--text); font-weight: 700; font-size: .84rem; border-l
 
 /* 3列の比較表：左端の項目名が細かく折り返さないよう幅を確保 */
 table.t.lbl th:first-child { width: 5.6em; }
+
+/* コピーして使える関数（/guides/seikyusho-spreadsheet などで使用） */
+.code-box { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+.code-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 4px 4px 4px 12px; border-bottom: 1px solid var(--line); font-size: .8rem; font-weight: 700; color: var(--sub);
+}
+.copy-code {
+  min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--accent); font: inherit; font-weight: 700; cursor: pointer;
+}
+.copy-code:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.code-box pre {
+  margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84rem; line-height: 1.6; color: var(--text);
+}
