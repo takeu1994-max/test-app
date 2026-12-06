@@ -69,6 +69,15 @@
   header p { color: var(--sub); font-size: .88rem; margin-top: 2px; }
   .notice { margin-bottom: 16px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-text); border-radius: 12px; padding: 10px 14px; font-size: .84rem; }
 
+  .now-card { max-width: 1040px; margin: 0 auto 16px; }
+  .now-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .now-head h2 { font-size: 1rem; }
+  .now-badge { font-size: .74rem; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-line); }
+  .now-badge.ok { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .now-msg { font-size: .86rem; color: var(--sub); margin-top: 6px; line-height: 1.7; }
+  .now-sum { margin-top: 8px; }
+  .now-sum td.now-diff { font-size: .8rem; color: var(--sub); }
+  #nowGo { margin-top: 10px; }
   .wrap { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) {
     .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
@@ -188,6 +197,17 @@
 </header>
 <p class="notice"><b>目安・振り返り用のメモです。</b>税額を確定したり、申告が必要かどうかを判断したりするものではありません。</p>
 
+<section class="card now-card" id="nowCard" aria-labelledby="nowTitle" aria-live="polite">
+  <div class="now-head"><h2 id="nowTitle">今月の記録</h2><span class="now-badge" id="nowBadge"></span></div>
+  <p class="now-msg" id="nowMsg"></p>
+  <table class="sum now-sum" id="nowTable" hidden>
+    <tbody>
+      <tr><th>報酬</th><td id="nowInc"></td><td class="now-diff" id="nowIncDiff"></td></tr>
+      <tr><th>経費</th><td id="nowExp"></td><td class="now-diff" id="nowExpDiff"></td></tr>
+    </tbody>
+  </table>
+  <button type="button" class="btn primary" id="nowGo">今月の欄に入力する</button>
+</section>
 <div class="wrap">
   <section class="summary-col">
     <div class="card">
@@ -271,6 +291,31 @@
     <li>合計・平均・グラフで、1年の流れをざっくり確認します。</li>
     <li>ときどき「バックアップ」でファイルに書き出しておくと、データが消えても元に戻せます。</li>
   </ol>
+  <h2 class="sub-h" id="example-title">入力例</h2>
+  <p class="ex-lead">例：4月に報酬100,000円（税抜）が入り、源泉徴収10,210円、経費（ソフト代など）8,000円だった場合</p>
+  <div class="table-wrap"><table class="ex-table">
+    <tbody>
+      <tr><th>4月の報酬</th><td class="num">100,000円</td></tr>
+      <tr><th>4月の源泉徴収</th><td class="num">10,210円</td></tr>
+      <tr><th>4月の経費</th><td class="num">8,000円</td></tr>
+      <tr><th>差引（報酬 − 源泉徴収）</th><td class="num">89,790円</td></tr>
+      <tr class="total"><th>報酬 − 経費（目安）</th><td class="num">92,000円</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="ex-list">
+    <li><b>毎月1回の記録がおすすめ：</b>月末や入金があった日に、その月の報酬・源泉徴収・経費を入れておくと、確定申告の時期に慌てずにすみます。</li>
+    <li>源泉徴収の額は、取引先からの支払明細や支払調書、<a href="/">逆算電卓</a>の結果で確認できます。</li>
+  </ul>
+  <h2 class="sub-h" id="result-title">結果の見方と注意点</h2>
+  <dl class="guide-dl">
+    <dt>今月の記録</dt><dd>ページ上部に、今月の入力状況と先月との差を表示します。まだ記録がない月は「まだ記録がありません」と表示されます。</dd>
+    <dt>報酬合計・差引</dt><dd>1年分の報酬の合計と、そこから源泉徴収された額を引いた金額です。入金額の合計に近い数字になります。</dd>
+    <dt>報酬 − 経費（目安）</dt><dd>報酬から経費を引いた、ざっくりとした「もうけ」の目安です。実際の所得や税額は、控除などによって変わります。</dd>
+  </dl>
+  <ul class="ex-list">
+    <li>データはこの端末のブラウザ内にだけ保存されます。ときどき「バックアップ」から書き出しておくと安心です。</li>
+    <li>税額の計算や、確定申告が必要かどうかの判断は行いません。</li>
+  </ul>
   <h2 class="sub-h" id="faq-title">よくある質問</h2>
   <div class="faq">
     <details><summary>入力したデータはどこに保存されますか？</summary><div class="a">この端末のブラウザ内だけに保存され、外部には送信されません。iPhoneとiPadなど別の端末とは共有されず、ブラウザのデータ消去や、長いあいだサイトを開かなかった場合などに消えることがあります。定期的にバックアップを書き出してください。</div></details>
@@ -286,8 +331,13 @@
     <a class="rel-card" href="/guides/okane-wakekata"><small>解説記事</small><b>副業・フリーランスのお金の分け方（口座・カードの分け方と記録のコツ）</b><span class="rel-desc">事業用の口座・カードの分け方と、入金・経費を記録するコツをまとめました。</span><span class="rel-foot"><span></span><span class="go">記事を読む →</span></span></a>
     <aside class="promo-box" data-product="p1" data-lead="請求のたびに金額・源泉徴収税額がそろった控えを残せる、請求書・見積書のテンプレートです。このメモの入力もラクになります。"></aside>
   </div>
+  <h3 class="sub-h">ほかの無料ツール</h3>
+  <div class="tool-links">
+    <a class="tool-link" href="/"><b>源泉徴収・請求額 逆算電卓</b><small>報酬から振込額を計算、手取りから請求額を逆算</small></a>
+    <a class="tool-link" href="/checklist"><b>確定申告 準備・抜け漏れチェッカー</b><small>状況を選ぶだけで、そろえる書類と準備を一覧に</small></a>
+  </div>
+  <div class="share" data-share></div>
 </section>
-
 <footer>
   <ul class="site-links">
     <li><a href="/tools">ツール一覧</a></li>
@@ -638,7 +688,47 @@
       document.body.removeChild(ta); ok ? resolve() : reject();
     });
   }
-  function renderAll() { renderFlags(); renderSummary(); renderBackup(); }
+  // ---------- 今月の記録（表示のみ。保存データの形式は変えません） ----------
+  function monthVals(y, m) {
+    var v = data.years[y];
+    return v ? { inc: v.inc[m], wh: v.wh[m], exp: v.exp[m] } : { inc: 0, wh: 0, exp: 0 };
+  }
+  function diffText(a, b, hasPrev) {
+    if (!hasPrev) return "先月の記録なし";
+    var d = a - b;
+    return d === 0 ? "先月と同じ" : "先月より " + (d > 0 ? "+" : "−") + yen(Math.abs(d));
+  }
+  function renderNow() {
+    var d = new Date(), ty = d.getFullYear(), tm = d.getMonth();
+    var py = tm === 0 ? ty - 1 : ty, pm = tm === 0 ? 11 : tm - 1;
+    var t = monthVals(ty, tm), p = monthVals(py, pm);
+    var tHas = !!(t.inc || t.wh || t.exp), pHas = !!(p.inc || p.wh || p.exp);
+    var basisName = data.basis === "in" ? "税込" : "税抜";
+    $("nowTitle").textContent = "今月（" + ty + "年" + (tm + 1) + "月）の記録";
+    var badge = $("nowBadge");
+    badge.textContent = tHas ? "記録済み" : "まだ記録がありません";
+    badge.className = "now-badge" + (tHas ? " ok" : "");
+    var msg;
+    if (tHas) msg = "報酬は" + basisName + "で記録しています。先月（" + (pm + 1) + "月）と比べた差も確認できます。";
+    else if (pHas) msg = "先月（" + (pm + 1) + "月）は報酬 " + yen(p.inc) + "・経費 " + yen(p.exp) + " でした。今月の報酬や経費が分かったら、忘れないうちに入力しておきましょう。";
+    else if (hasAnyData()) msg = "今月と先月の記録はまだありません。入金や経費の支払いがあったら、その月の欄に入力しておきましょう。";
+    else msg = "はじめての方は、まず今月の報酬（入金額）か経費を1つ入れてみましょう。毎月1回の記録で、確定申告の準備がぐっとラクになります。";
+    $("nowMsg").textContent = msg;
+    $("nowTable").hidden = !tHas;
+    if (tHas) {
+      $("nowInc").textContent = yen(t.inc); $("nowIncDiff").textContent = diffText(t.inc, p.inc, pHas);
+      $("nowExp").textContent = yen(t.exp); $("nowExpDiff").textContent = diffText(t.exp, p.exp, pHas);
+    }
+    $("nowGo").textContent = tHas ? "今月の欄を見直す" : "今月の欄に入力する";
+  }
+  $("nowGo").addEventListener("click", function () {
+    var d = new Date(), ty = d.getFullYear(), tm = d.getMonth();
+    if (data.year !== ty) { data.year = ty; selMonth = -1; save(); fillInputs(); renderAll(); }
+    var inp = els.inc[tm];
+    try { rowEls[tm].scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { rowEls[tm].scrollIntoView(); }
+    setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }, 350);
+  });
+  function renderAll() { renderFlags(); renderSummary(); renderBackup(); renderNow(); }
   function changeYear(d) {
     var ny = data.year + d;
     if (ny < MIN_YEAR || ny > MAX_YEAR) return;

@@ -319,6 +319,33 @@
     <li>消費税と源泉徴収の「あり／なし」を選びます。源泉徴収の対象額や振込手数料は「詳細設定」で変えられます。</li>
     <li>結果の「内訳をコピー」で、請求書やメールにそのまま貼り付けられます。</li>
   </ol>
+  <h2 class="sub-h" id="example-title">入力例・計算例</h2>
+  <p class="ex-lead">例：報酬5万円（税抜）・消費税10%・源泉徴収ありの場合</p>
+  <div class="table-wrap"><table class="ex-table">
+    <tbody>
+      <tr><th>報酬額（税抜）</th><td class="num">50,000円</td></tr>
+      <tr><th>消費税（10%）</th><td class="num">5,000円</td></tr>
+      <tr><th>請求額（税込）</th><td class="num">55,000円</td></tr>
+      <tr><th>源泉徴収税（10.21%）</th><td class="num">−5,105円</td></tr>
+      <tr class="total"><th>振込額（手取り）</th><td class="num">49,895円</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="ex-list">
+    <li><b>100万円を超える場合：</b>報酬150万円（税抜）なら、源泉徴収税は「102,100円＋（150万円−100万円）×20.42%」で204,200円。振込額は1,445,800円です。</li>
+    <li><b>手取りから逆算する場合：</b>「手取り → 報酬」を選んで100,000円と入れると、請求すべき報酬額（税抜）は100,210円と表示されます。</li>
+    <li><b>振込手数料を負担する場合：</b>「詳細設定」で手数料（例：440円）を入れると、振込額から差し引いて表示します。</li>
+  </ul>
+  <h2 class="sub-h" id="result-title">結果の見方と注意点</h2>
+  <dl class="guide-dl">
+    <dt>請求額（税込）</dt><dd>報酬に消費税を足した金額です。源泉徴収を差し引く前の金額にあたります。</dd>
+    <dt>源泉徴収税</dt><dd>取引先が報酬から差し引き、代わりに税務署へ納める所得税などです。1年分は確定申告で精算されます。</dd>
+    <dt>振込額（手取り）</dt><dd>実際に口座へ振り込まれる見込みの金額です。入金されたら、この金額と照らし合わせて確認できます。</dd>
+  </dl>
+  <ul class="ex-list">
+    <li>源泉徴収の対象になるかどうかは、報酬の種類や取引先によって異なります（<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" target="_blank" rel="noopener">国税庁 No.2795</a>）。</li>
+    <li>源泉徴収を税抜・税込どちらの金額にかけるかは、取引先の計算方法に合わせてください（「詳細設定」で切り替え）。</li>
+    <li>計算結果は目安です。請求書には、取引先と取り決めた金額を記載してください。</li>
+  </ul>
   <h2 class="sub-h" id="faq-title">よくある質問</h2>
   <div class="faq">
     <details><summary>源泉徴収の「10.21%」とは何ですか？</summary><div class="a">所得税10%に、上乗せされる税（2026年までは復興特別所得税、2027年1月以後の源泉徴収からは防衛特別所得税と復興特別所得税）を合わせた率です。1回の支払いが100万円を超える部分は20.42%で計算します。2027年からは税の内訳が変わりますが、合計の率（10.21%・20.42%）は変わらないと国税庁が案内しています。詳しくは<a href="https://www.nta.go.jp/publication/pamph/pdf/0026005-024_02.pdf" target="_blank" rel="noopener">国税庁「防衛特別所得税及び復興特別所得税の源泉徴収のあらまし」</a>や<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm" target="_blank" rel="noopener">No.2795</a>でご確認ください。</div></details>
@@ -335,8 +362,33 @@
     <a class="rel-card" href="/guides/nyukin-check"><small>解説記事</small><b>振込額が合わない・入金されないときの確認と対処</b><span class="rel-desc">差額から原因（源泉徴収・振込手数料・端数）を見分ける方法と、催促メールの文例。</span><span class="rel-foot"><span></span><span class="go">記事を読む →</span></span></a>
     <aside class="promo-box" data-product="p1" data-lead="この計算（消費税・源泉徴収・差引の請求額）が自動で入る、請求書・見積書のテンプレートです。"></aside>
   </div>
+  <h3 class="sub-h">ほかの無料ツール</h3>
+  <div class="tool-links">
+    <a class="tool-link" href="/invoice-check"><b>請求書 記載漏れチェッカー</b><small>送る前に、宛名・金額・振込先などをタップで確認</small></a>
+    <a class="tool-link" href="/income-memo"><b>年間収入・経費 振り返りメモ</b><small>毎月の報酬・源泉徴収・経費を記録して1年を振り返る</small></a>
+  </div>
+  <div class="share" data-share></div>
 </section>
-
+<section class="site-section" id="about-site" aria-labelledby="site-title">
+  <h2 id="site-title">カイケイラボでできること</h2>
+  <p>カイケイラボは、フリーランス・副業・経理初心者・新社会人の「実務とお金の困りごと」を、<b>無料ツールと解説記事で解決する</b>サイトです。すべてのツールは<b>無料・登録不要</b>で、入力内容は外部に送信されません。</p>
+  <h3 class="sub-h">目的に合わせて選べる無料ツール</h3>
+  <div class="tool-links">
+    <a class="tool-link" href="/" aria-current="page"><b>源泉徴収・請求額 逆算電卓</b><small>このページのツールです</small></a>
+    <a class="tool-link" href="/invoice-check"><b>請求書 記載漏れチェッカー</b><small>送る前・受け取ったときの確認に</small></a>
+    <a class="tool-link" href="/income-memo"><b>年間収入・経費 振り返りメモ</b><small>毎月の記録と1年の振り返りに</small></a>
+    <a class="tool-link" href="/checklist"><b>確定申告 準備・抜け漏れチェッカー</b><small>そろえる書類と準備の確認に</small></a>
+  </div>
+  <h3 class="sub-h">立場に合わせて読める解説記事</h3>
+  <ul class="persona">
+    <li><a href="/guides#freelance"><b>フリーランス・副業</b><small>請求書・見積書・源泉徴収・確定申告</small></a></li>
+    <li><a href="/guides#keiri"><b>経理・事務の基本</b><small>受け取った請求書の処理・支払・保存</small></a></li>
+    <li><a href="/guides#suji"><b>会社数字の入門</b><small>売上・利益・損益計算書（P/L）の読み方</small></a></li>
+  </ul>
+  <h3 class="sub-h">毎月の請求書づくりをもっとラクに</h3>
+  <p>この電卓と同じ計算方法で、請求書・見積書を作れるGoogleスプレッドシートのテンプレート（有料）もあります。無料ツールとの違いは<a href="/templates#compare">比較表</a>でご確認ください。</p>
+  <p class="more-row"><a href="/tools">ツール一覧を見る →</a><a href="/templates">テンプレートを見る →</a></p>
+</section>
 <footer>
   <ul class="site-links">
     <li><a href="/tools">ツール一覧</a></li>

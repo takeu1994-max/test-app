@@ -33,6 +33,14 @@
   .spec { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin-top: 10px; font-size: .9rem; }
   .spec dt { color: var(--sub); font-weight: 700; }
   @media (max-width: 420px) { .spec { grid-template-columns: minmax(0, 1fr); gap: 2px; } .spec dd { margin-bottom: 8px; } }
+  .shot { margin-top: 14px; }
+  .shot-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 180px; padding: 16px; border: 2px dashed var(--line); border-radius: 14px; background: var(--bg); text-align: center; color: var(--sub); font-size: .86rem; }
+  .shot-empty b { color: var(--text); font-size: .95rem; }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+  .shot figcaption { font-size: .78rem; color: var(--sub); margin-top: 6px; text-align: center; }
+  table.cmp td { font-size: .84rem; }
+  table.cmp th:first-child { width: 26%; }
+  table.cmp thead th:not(:first-child) { width: 37%; }
 </style>
 </head>
 <body>
@@ -63,6 +71,33 @@
       <p>薄い黄色のセルに入力・選択するだけで、消費税・源泉徴収・差引の請求金額を自動で計算する、請求書と見積書のテンプレートです。計算方法はこのサイトの<a href="/">源泉徴収・請求額 逆算電卓</a>と同じです。</p>
       <div class="buy" data-buy="p1" data-variant="slim"></div>
 
+      <!-- ===== 商品画像（完成イメージ） =====
+        実際のテンプレートのスクリーンショットが用意できたら、下の <div class="shot-empty">…</div> を
+        <img src="/img/p1-invoice.png" alt="請求書テンプレートの画面" width="1200" height="900" loading="lazy"> のように差し替えてください。
+        仮の画像を使う場合は、figcaption に必ず「イメージ図」と明記してください。 -->
+      <figure class="shot" id="p1-image">
+        <div class="shot-empty" role="img" aria-label="テンプレートの画面（準備中）">
+          <b>テンプレートの画面</b>
+          <span>実際の画面のスクリーンショットを準備中です</span>
+        </div>
+        <figcaption>請求書シートの完成イメージ（画像は準備中です）</figcaption>
+      </figure>
+
+      <h3>こんな悩みを解決します</h3>
+      <ul class="list">
+        <li>請求のたびに、消費税・源泉徴収・差引の請求額を電卓で計算している</li>
+        <li>請求書に何を書けばいいのか、書き漏れがないか不安</li>
+        <li>交通費などの立替金を、報酬とどう分けて書けばいいか迷う</li>
+        <li>パソコンがないときも、iPadやスマホで請求書を作ってPDFで送りたい</li>
+      </ul>
+
+      <h3>購入するメリット</h3>
+      <ul class="list">
+        <li><b>計算の手間がなくなる：</b>金額を入れるだけで、消費税・源泉徴収・差引の請求金額が自動で入ります</li>
+        <li><b>書き漏れを防げる：</b>宛名・明細・支払期限・振込先など、必要な欄があらかじめ用意されています</li>
+        <li><b>控えが残る：</b>自分のGoogleドライブに保存されるので、過去の請求書をあとから見返せます</li>
+      </ul>
+
       <h3>できること</h3>
       <ul class="feats">
         <li>「請求書」「見積書」の2種類に、迷わないための「使い方」タブ付き</li>
@@ -88,8 +123,28 @@
         <dt>必要なもの</dt><dd>Googleアカウント</dd>
         <dt>使える端末</dt><dd>パソコンのブラウザ、iPad・iPhoneのGoogleスプレッドシートアプリ</dd>
         <dt>書き出し</dt><dd>PDFにして、メールなどで送れます（A4縦1枚を想定したレイアウト）</dd>
+        <dt>販売価格</dt><dd data-price="p1">BOOTHの販売ページでご確認ください</dd>
       </dl>
       <div class="buy" data-buy="p1"></div>
+    </section>
+
+    <section class="site-section" id="compare" aria-labelledby="h-compare">
+      <h2 id="h-compare">無料ツールと有料テンプレートの違い</h2>
+      <p>まずは無料ツールで計算や確認を試して、毎月の請求書づくりまでラクにしたくなったら、テンプレートをご検討ください。</p>
+      <div class="table-wrap">
+        <table class="t cmp">
+          <thead><tr><th></th><th>無料ツール</th><th>有料テンプレート</th></tr></thead>
+          <tbody>
+            <tr><th>料金</th><td>無料・登録不要</td><td>有料（価格は販売ページ）</td></tr>
+            <tr><th>できること</th><td>金額の計算と、記載漏れのチェック</td><td>請求書・見積書そのものを作成</td></tr>
+            <tr><th>税金の計算</th><td>○ 消費税・源泉徴収</td><td>○ 同じ計算方法</td></tr>
+            <tr><th>宛名・明細</th><td>―</td><td>○ 入力できる</td></tr>
+            <tr><th>PDFで送る</th><td>―</td><td>○ A4縦1枚</td></tr>
+            <tr><th>保存先</th><td>この端末のブラウザ内</td><td>自分のGoogleドライブ</td></tr>
+            <tr><th>向いている人</th><td>まず金額や書き方を確かめたい人</td><td>毎月請求書を作る人</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="site-section" aria-labelledby="h-faq">

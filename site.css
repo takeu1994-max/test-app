@@ -167,3 +167,33 @@ a.rel-card:hover, a.rel-card:focus-visible { border-color: var(--accent); }
 .cat-h { scroll-margin-top: 16px; margin-top: 28px; font-size: 1.15rem; }
 .cat-lead { color: var(--sub); font-size: .86rem; margin-top: 2px; }
 .cat-more { font-size: .85rem; color: var(--sub); margin-top: 10px; line-height: 1.8; }
+
+/* 入力例・結果の見方（ツール共通） */
+.ex-lead { font-size: .88rem; font-weight: 700; margin-top: 6px; }
+.ex-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .88rem; background: var(--card); }
+.ex-table th, .ex-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.ex-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ex-table tr.total th, .ex-table tr.total td { font-weight: 700; color: var(--accent); }
+.ex-list { margin: 10px 0 0 1.3em; display: grid; gap: 6px; font-size: .88rem; line-height: 1.7; }
+.guide-dl { display: grid; gap: 8px; margin-top: 8px; font-size: .88rem; line-height: 1.7; }
+.guide-dl dt { font-weight: 700; }
+.guide-dl dd { margin: -6px 0 0; color: var(--sub); }
+
+/* ほかの無料ツール */
+.tool-links { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+@media (min-width: 640px) { .tool-links { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.site-section a.tool-link, a.tool-link { display: flex; flex-direction: column; gap: 2px; min-height: 56px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); text-decoration: none; }
+a.tool-link:hover, a.tool-link:focus-visible { border-color: var(--accent); }
+a.tool-link b { font-size: .92rem; color: var(--accent); }
+a.tool-link small { font-size: .78rem; color: var(--sub); line-height: 1.5; }
+a.tool-link[aria-current="page"] { opacity: .7; }
+
+/* 共有ボタン（外部スクリプトなし） */
+.share { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.share-title { font-size: .82rem; font-weight: 700; color: var(--sub); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.share-row a, .share-row button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: .84rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.share-row a:hover, .share-row button:hover, .share-row a:focus-visible, .share-row button:focus-visible { border-color: var(--accent); color: var(--accent); }
+.share-msg { font-size: .8rem; color: var(--accent); margin-top: 6px; min-height: 1.2em; }
+.more-row { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.more-row a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }

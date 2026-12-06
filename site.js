@@ -27,7 +27,10 @@
       format: "Googleスプレッドシート版",
       short: "入力するだけで、消費税・源泉徴収・差引の請求金額を自動で計算します。",
       page: "/templates#p1",
-      url: BOOTH_URL_P1
+      url: BOOTH_URL_P1,
+      // 販売価格（例："1,000円（税込）"）。BOOTHの価格を確認してから入れてください。
+      // 空 ("") のあいだは価格を表示せず、「BOOTHの販売ページでご確認ください」と案内します。
+      price: ""
     },
     p2: { available: false, name: "請求・入金・年間収支 管理シート", page: "/templates", url: "" },
     p3: { available: false, name: "フリーランス事務 スターターセット", page: "/templates", url: "" }
@@ -109,6 +112,58 @@
       box.appendChild(el("p", "buy-note", "販売を開始したら、ここに購入ボタンを表示します。"));
     }
     slot.appendChild(box);
+  });
+
+  // ---------- 価格表示（/templates） ----------
+  // <dd data-price="p1">（価格が未設定のときの文言）</dd> → PRODUCTS の price が入っていれば置き換えます
+  document.querySelectorAll("[data-price]").forEach(function (slot) {
+    var p = PRODUCTS[slot.getAttribute("data-price")];
+    if (p && p.price) slot.textContent = p.price;
+  });
+
+  // ---------- 共有ボタン（外部スクリプトは読み込みません） ----------
+  // <div class="share" data-share></div> → X・Threads・LINE への共有リンクと「リンクをコピー」を表示
+  //   ・共有されるのはページのタイトルとURLだけです（入力内容や計算結果は含めません）
+  document.querySelectorAll("[data-share]").forEach(function (slot) {
+    var canon = document.querySelector('link[rel="canonical"]');
+    var url = canon ? canon.href : location.href.split("#")[0].split("?")[0];
+    var ogt = document.querySelector('meta[property="og:title"]');
+    var title = (ogt && ogt.content) || document.title;
+    var text = title + "｜カイケイラボ";
+    slot.innerHTML = "";
+    slot.appendChild(el("p", "share-title", "このページを共有する"));
+    var row = el("div", "share-row");
+    if (navigator.share) {
+      var sb = el("button", "", "共有…");
+      sb.type = "button";
+      sb.addEventListener("click", function () { navigator.share({ title: text, url: url }).catch(function () {}); });
+      row.appendChild(sb);
+    }
+    [["X（旧Twitter）", "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url)],
+     ["Threads", "https://www.threads.net/intent/post?text=" + encodeURIComponent(text + " " + url)],
+     ["LINE", "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url)]].forEach(function (x) {
+      var a = el("a", "", x[0]);
+      a.href = x[1]; a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", x[0] + "で共有（新しいタブで開きます）");
+      row.appendChild(a);
+    });
+    var msg = el("p", "share-msg");
+    msg.setAttribute("aria-live", "polite");
+    var cb = el("button", "", "リンクをコピー");
+    cb.type = "button";
+    cb.addEventListener("click", function () {
+      var done = function () { msg.textContent = "リンクをコピーしました"; };
+      var fail = function () { msg.textContent = "コピーできませんでした。アドレスバーのURLをご利用ください"; };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(done, fail); return; }
+      var ta = document.createElement("textarea");
+      ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); ok ? done() : fail();
+    });
+    row.appendChild(cb);
+    slot.appendChild(row);
+    slot.appendChild(msg);
   });
 
   // ---------- お問い合わせ導線（/about#contact だけで使用） ----------
