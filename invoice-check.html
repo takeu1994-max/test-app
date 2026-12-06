@@ -137,7 +137,8 @@
   .item-link { display: inline-flex; align-items: center; min-height: 44px; margin: 2px 0 0 52px; font-size: .82rem; font-weight: 700; }
   .all-done { text-align: center; padding: 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 14px; font-size: .9rem; }
   .all-done .btn { margin-top: 10px; width: 100%; }
-  .all-done .done-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; font-size: .8rem; font-weight: 700; color: var(--accent); text-align: center; }
+  .all-done .done-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; min-height: 44px; margin-top: 6px; font-size: .8rem; font-weight: 400; color: var(--sub); text-align: center; text-decoration: none; }
+  .all-done .done-link span { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
   .toast {
     position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
@@ -208,7 +209,7 @@
     <div id="allDone" class="all-done" hidden>
       すべて確認済みです。送付前にもう一度全体を見直しましょう。
       <button type="button" class="btn primary" id="nextDoc2">次の書類をチェックする</button>
-      <a class="done-link" href="/templates#p1">次回から、記載項目と計算があらかじめ入った請求書・見積書テンプレートを使う →</a>
+      <a class="done-link" href="/templates" data-promo-placement="tool_result">毎回の請求書づくりを自動化するなら <span>→ 請求書テンプレートを見る</span></a>
     </div>
     <div id="list"></div>
   </main>

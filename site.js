@@ -79,6 +79,7 @@
       if (p.url) {
         var s = el("a", "buy-slim");
         s.href = p.url;
+        s.setAttribute("data-booth-placement", "templates_top"); // GA4：ページ上部の購入ボタン
         s.target = "_blank";
         s.rel = "noopener";
         s.appendChild(el("span", "buy-slim-label", "BOOTHで販売中"));
@@ -98,6 +99,7 @@
       box.appendChild(el("p", "buy-lead", "ご購入はBOOTH（外部サイト）から"));
       var a = el("a", "buy-btn");
       a.href = p.url;
+      a.setAttribute("data-booth-placement", "templates_main"); // GA4：本文の購入ボタン
       a.target = "_blank";
       a.rel = "noopener";
       var main = el("span", "buy-main", "BOOTHの販売ページを見る");
@@ -194,6 +196,8 @@
   //   tool_complete  … 結果のコピー／チェック100%／バックアップの書き出し など（操作の種類ごとに1回）
   //   template_click … テンプレート紹介ページ・販売ページへのリンクを押したとき
   //   article_to_tool… 解説記事からツールへのリンクを押したとき
+  //   booth_click    … BOOTHの販売ページへのリンクを押したとき（placement：templates_top／templates_main）
+  //   promo_view     … ツール結果の近くのテンプレート案内が画面に表示されたとき（1ページ表示につき1回）
   function track(name, params) {
     try { if (typeof window.gtag === "function") window.gtag("event", name, params); } catch (e) {}
   }
@@ -229,6 +233,20 @@
       }).observe(allDone, { attributes: true, attributeFilter: ["hidden"] });
     }
   }
+  // ツール結果の近くのテンプレート案内（data-promo-placement）が、半分以上画面に入ったら1回だけ記録
+  if (TOOL && window.IntersectionObserver) {
+    document.querySelectorAll("[data-promo-placement]").forEach(function (hint) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && en.target.offsetParent !== null) {
+            io.disconnect();
+            track("promo_view", { placement: hint.getAttribute("data-promo-placement"), tool: TOOL });
+          }
+        });
+      }, { threshold: 0.5 });
+      io.observe(hint);
+    });
+  }
   var TOOL_PATHS = { "/": "calculator", "/invoice-check": "invoice_check", "/income-memo": "income_memo", "/checklist": "checklist" };
   var isArticle = /^\/guides(\/|$)/.test(location.pathname);
   document.addEventListener("click", function (e) {
@@ -238,10 +256,16 @@
     try { u = new URL(a.href, location.href); } catch (x) { return; }
     var path = u.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
     if (u.origin === location.origin && /^\/templates(\/|$)/.test(path) || /(^|\.)booth\.pm$/.test(u.hostname)) {
-      var placement = a.closest("[data-buy]") ? "buy_button"
+      var promo = a.closest("[data-promo-placement]");
+      var placement = promo ? promo.getAttribute("data-promo-placement")
+        : a.closest("[data-buy]") ? "buy_button"
         : a.closest(".promo-box") ? "promo_card"
         : a.closest("header, nav, footer") ? "nav" : "link";
       track("template_click", { placement: placement, destination: u.origin === location.origin ? "templates_page" : "booth" });
+    }
+    // BOOTHへの移動は専用イベントでも記録（GA4でキーイベントに設定する用）
+    if (/(^|\.)booth\.pm$/.test(u.hostname)) {
+      track("booth_click", { placement: a.getAttribute("data-booth-placement") || "other" });
     }
     if (isArticle && u.origin === location.origin && TOOL_PATHS[path]) {
       track("article_to_tool", { tool: TOOL_PATHS[path] });

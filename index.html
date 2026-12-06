@@ -145,6 +145,10 @@
   table.bd tr.sum th, table.bd tr.sum td { color: var(--text); }
   .minus { color: var(--minus); }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  /* 結果の下の控えめなテンプレート案内（金額が入っているときだけ表示） */
+  .tmpl-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; min-height: 44px; margin-top: 8px; padding: 4px 6px; font-size: .8rem; color: var(--sub); text-align: center; text-decoration: none; }
+  .tmpl-hint span { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .tmpl-hint[hidden] { display: none; }
   .btn {
     min-height: 50px; border-radius: 12px; border: 0; font: inherit; font-weight: 700; font-size: .95rem;
     cursor: pointer; touch-action: manipulation;
@@ -304,6 +308,7 @@
         <button type="button" class="btn primary" id="copyBtn" data-track-complete="copy_result">内訳をコピー</button>
         <button type="button" class="btn ghost" id="saveBtn" data-track-complete="save_history">履歴に保存</button>
       </div>
+      <a class="tmpl-hint" id="tmplHint" href="/templates" data-promo-placement="tool_result" hidden>毎回の請求書づくりを自動化するなら <span>→ 請求書テンプレートを見る</span></a>
     </div>
 
 
@@ -549,6 +554,7 @@
     $("rFee").textContent = "−" + yen(r.fee);
     $("rNet").textContent = yen(r.net);
     $("clearAmt").hidden = amountEl.value === "";
+    $("tmplHint").hidden = !(r.base > 0);
     last = r;
     persist();
   }
