@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="新社会人・会社の数字を学びたい方向けに、損益分岐点（いくら売れば黒字になるか）の考え方を解説。固定費と変動費の違いをカフェの例と比較表で整理し、シンプルな計算方法、値引きや家賃の影響、実務で数字を見るポイントをまとめました。">
+<title>損益分岐点とは｜固定費・変動費の違いと計算方法をやさしく解説</title>
+<link rel="canonical" href="https://test-app.kaikeilab.workers.dev/guides/sonekibunki">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="カイケイラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="損益分岐点とは｜固定費・変動費の違いと計算方法をやさしく解説">
+<meta property="og:description" content="新社会人・会社の数字を学びたい方向けに、損益分岐点（いくら売れば黒字になるか）の考え方を解説。固定費と変動費の違いをカフェの例と比較表で整理し、シンプルな計算方法、値引きや家賃の影響、実務で数字を見るポイントをまとめました。">
+<meta property="og:url" content="https://test-app.kaikeilab.workers.dev/guides/sonekibunki">
+<meta property="og:image" content="https://test-app.kaikeilab.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "損益分岐点とは｜固定費・変動費の違いと計算方法をやさしく解説",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "inLanguage": "ja",
+  "image": "https://test-app.kaikeilab.workers.dev/og-image.png",
+  "author": { "@type": "Organization", "name": "kaikeilab" },
+  "publisher": { "@type": "Organization", "name": "カイケイラボ" },
+  "mainEntityOfPage": "https://test-app.kaikeilab.workers.dev/guides/sonekibunki"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ツール一覧", "item": "https://test-app.kaikeilab.workers.dev/tools" },
+    { "@type": "ListItem", "position": 2, "name": "解説記事", "item": "https://test-app.kaikeilab.workers.dev/guides" },
+    { "@type": "ListItem", "position": 3, "name": "損益分岐点の基本", "item": "https://test-app.kaikeilab.workers.dev/guides/sonekibunki" }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/tools"><img src="/favicon.svg" alt="" width="26" height="26"><span>カイケイラボ</span></a>
+  <nav class="site-nav" aria-label="サイト内メニュー">
+    <a href="/tools">ツール</a>
+    <a href="/guides" aria-current="page">解説記事</a>
+    <a href="/templates">テンプレート</a>
+  </nav>
+</header>
+<div class="page">
+  <nav aria-label="パンくずリスト">
+    <ol class="crumbs">
+      <li><a href="/tools">ツール一覧</a></li>
+      <li><a href="/guides">解説記事</a></li>
+      <li><span>損益分岐点の基本</span></li>
+    </ol>
+  </nav>
+
+  <header>
+    <span class="eyebrow">会社数字の入門</span>
+    <h1>損益分岐点と固定費・変動費の基本<br>（いくら売れば黒字になる？）</h1>
+    <p class="meta">公開日：2026年12月6日　／　新社会人・会社の数字を基本から知りたい方向け</p>
+    <p class="lead">「このお店、月にいくら売れば黒字になるの？」――その答えになるのが<b>損益分岐点</b>です。この記事では、損益分岐点を考えるときに欠かせない<b>固定費と変動費</b>の違いから、シンプルな計算方法、値引きや家賃が上がったときの影響まで、身近なカフェの例で順番に見ていきます。</p>
+    <p class="notice"><b>この記事は一般的な考え方の目安です。</b>記事中の数字はわかりやすくした例です。実際の費用の分け方や計算方法は、会社や業種、社内で使っている資料によって異なります。</p>
+  </header>
+
+  <nav class="toc" aria-labelledby="toc-title">
+    <b id="toc-title">この記事の内容</b>
+    <ol>
+      <li><a href="#cost">固定費と変動費の違い</a></li>
+      <li><a href="#bep">損益分岐点とは</a></li>
+      <li><a href="#calc">損益分岐点の計算方法</a></li>
+      <li><a href="#change">値引き・家賃が変わるとどうなる？</a></li>
+      <li><a href="#type">固定費が高いビジネス・低いビジネス</a></li>
+      <li><a href="#work">実務で数字を見るときのポイント</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <section class="site-section" id="cost" aria-labelledby="h-cost">
+      <h2 id="h-cost">1. 固定費と変動費の違い</h2>
+      <p>会社やお店の費用は、<b>売上が増えても減っても変わらない費用（固定費）</b>と、<b>売上に合わせて増えたり減ったりする費用（変動費）</b>の2つに分けて考えることができます。</p>
+      <div class="table-wrap">
+        <table class="t lbl">
+          <thead><tr><th></th><th>固定費</th><th>変動費</th></tr></thead>
+          <tbody>
+            <tr><th>意味</th><td>売上に関係なく、毎月ほぼ決まってかかる費用</td><td>売れた数に合わせて増える費用</td></tr>
+            <tr><th>カフェの例</th><td>家賃、社員の給料、リース料、ネット回線</td><td>コーヒー豆、牛乳、紙コップ、カード決済の手数料</td></tr>
+            <tr><th>売上が0なら</th><td>それでもかかる</td><td>ほぼかからない</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="point"><b>ポイント：</b>アルバイトの人件費や電気代のように、どちらとも言い切れない費用もあります。実務では「おおむね売上に比例するか」で、どちらかに寄せて考えることが多いです。</p>
+    </section>
+
+    <section class="site-section" id="bep" aria-labelledby="h-bep">
+      <h2 id="h-bep">2. 損益分岐点とは</h2>
+      <p>損益分岐点は、<b>利益がちょうど0円（トントン）になる売上</b>のことです。これより売上が多ければ黒字、少なければ赤字になります。</p>
+      <p>ここで大切なのが、1杯売るごとに残るお金です。カフェで1杯500円のコーヒーを売り、豆や牛乳などの変動費が150円かかるとすると、1杯あたり<b>350円</b>が手元に残ります。この350円を積み上げて、毎月の固定費を払っていくイメージです。</p>
+      <p class="point"><b>ポイント：</b>売上から変動費を引いた金額を<b>限界利益</b>といいます。この例では、売上500円に対して限界利益が350円なので、売上に対する割合（限界利益率）は70%です。</p>
+    </section>
+
+    <section class="site-section" id="calc" aria-labelledby="h-calc">
+      <h2 id="h-calc">3. 損益分岐点の計算方法</h2>
+      <p>このカフェの固定費（家賃・給料など）が、月70万円だとします。</p>
+      <ul class="list">
+        <li><b>何杯売ればトントン？</b>　固定費70万円 ÷ 1杯の限界利益350円 ＝ <b>2,000杯</b></li>
+        <li><b>売上でいうと？</b>　固定費70万円 ÷ 限界利益率70% ＝ <b>100万円</b>（2,000杯 × 500円）</li>
+      </ul>
+      <p>売れた数ごとに、利益がどう変わるかを見てみましょう。</p>
+      <div class="table-wrap">
+        <table class="t">
+          <thead><tr><th>月の販売数</th><th>売上</th><th>利益</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1,500杯</td><td class="num">75万円</td><td class="num">−17.5万円（赤字）</td></tr>
+            <tr><td class="num">2,000杯</td><td class="num">100万円</td><td class="num"><b>0円（トントン）</b></td></tr>
+            <tr><td class="num">2,500杯</td><td class="num">125万円</td><td class="num">＋17.5万円（黒字）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>利益は「売上 − 変動費 − 固定費」で計算しています。たとえば2,500杯なら、125万円 − 37.5万円 − 70万円 ＝ 17.5万円です。</p>
+      <p class="point"><b>ポイント：</b>計算式は「損益分岐点の売上 ＝ 固定費 ÷ 限界利益率」。2,500杯売れている月なら、売上が<b>20%</b>減ってもまだ赤字にならない、ということも分かります（この余裕を「安全余裕率」といいます）。</p>
+    </section>
+
+    <section class="site-section" id="change" aria-labelledby="h-change">
+      <h2 id="h-change">4. 値引き・家賃が変わるとどうなる？</h2>
+      <h3>例1：コーヒーを10%値引きした場合</h3>
+      <p>500円を450円にすると、1杯の限界利益は350円から300円に減ります。トントンになる販売数は、70万円 ÷ 300円 ＝ 約2,334杯。<b>値引き前より約17%多く</b>売らないと、同じ「トントン」に届きません。</p>
+      <h3>例2：家賃が月1万円上がった場合</h3>
+      <p>固定費が71万円になるので、トントンになる売上は71万円 ÷ 70% ＝ 約101.4万円。<b>1万円の固定費を取り戻すには、約1.4万円（約29杯）多く</b>売る必要があります。</p>
+      <p class="point"><b>ポイント：</b>値引きは限界利益を直接減らすため、思った以上に損益分岐点が上がります。売上の金額だけでなく、1つ売るごとに残るお金がいくらかを意識すると、判断を間違えにくくなります。</p>
+    </section>
+
+    <section class="site-section" id="type" aria-labelledby="h-type">
+      <h2 id="h-type">5. 固定費が高いビジネス・低いビジネス</h2>
+      <div class="table-wrap">
+        <table class="t lbl">
+          <thead><tr><th></th><th>固定費が高い</th><th>固定費が低い</th></tr></thead>
+          <tbody>
+            <tr><th>例</th><td>フィットネスジム、ホテル、ソフトウェア</td><td>小売・卸売、仲介、外注中心の仕事</td></tr>
+            <tr><th>黒字になるまで</th><td>多くの売上が必要</td><td>少ない売上でも届きやすい</td></tr>
+            <tr><th>売上が増えると</th><td>利益が大きく増えやすい</td><td>利益の増え方はゆるやか</td></tr>
+            <tr><th>売上が減ると</th><td>赤字が大きくなりやすい</td><td>赤字になりにくい</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>固定費が高いビジネスは、損益分岐点を超えると一気にもうかる一方、売上が落ちたときのダメージも大きくなります。固定費が低いビジネスは安定しやすい反面、1つ売るごとの利益が小さいことが多く、たくさん売っても利益が伸びにくい傾向があります。</p>
+      <p class="point"><b>ポイント：</b>フリーランスや副業は、事務所や社員を持たない分、固定費が低くなりやすい働き方です。毎月必ずかかるお金（ソフトの月額料金など）がいくらかを把握しておくと、「最低いくら稼げばよいか」が見えてきます。</p>
+    </section>
+
+    <section class="site-section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work">6. 実務で数字を見るときのポイント</h2>
+      <ul class="list">
+        <li><b>まず固定費を書き出す：</b>家賃・給料・リース料など、毎月決まって出ていく費用の合計を知ることがスタートです。</li>
+        <li><b>1つ売るごとに残るお金を知る：</b>商品やサービスごとの限界利益が分かると、値引きやキャンペーンの判断がしやすくなります。</li>
+        <li><b>「今は損益分岐点からどれくらい上か」を見る：</b>今の売上が損益分岐点をどれだけ上回っているか（安全余裕率）を見ると、売上が減ったときの余裕が分かります。</li>
+        <li><b>固定費を増やす判断は慎重に：</b>人を増やす・広いお店に移るといった判断は、損益分岐点を押し上げます。どれだけ売上が増えれば取り戻せるかを、先に計算しておきましょう。</li>
+      </ul>
+      <p class="point"><b>ポイント：</b>損益分岐点の計算は、損益計算書（P/L）の数字をもとに行います。売上・粗利・営業利益の違いは<a href="/guides/kaisha-suji">会社数字の基本</a>で解説しています。</p>
+    </section>
+
+    <section class="site-section" id="more" aria-labelledby="h-more">
+      <h2 id="h-more">次に読みたい記事</h2>
+      <p>数字の考え方がわかったら、日々の費用がどのように記録されるかも見てみましょう。</p>
+      <div class="cta">
+        <a href="/guides/kaisha-suji"><small>会社数字の入門</small><b>売上・粗利・営業利益の違い</b></a>
+        <a href="/guides/kanjo-kamoku"><small>経理・事務の基本</small><b>勘定科目と経費精算の基本</b></a>
+      </div>
+    </section>
+
+    <div class="share" data-share></div>
+
+    <nav class="next" aria-label="ほかの記事">
+      <a href="/guides/kaisha-suji"><small>あわせて読みたい</small><b>社会人1年目からわかる会社数字の基本（売上・粗利・営業利益の違いとP/Lの読み方）</b></a>
+      <a href="/guides/kanjo-kamoku"><small>あわせて読みたい</small><b>経費精算・領収書の処理と勘定科目の基本</b></a>
+      <a href="/guides"><small>解説記事</small><b>記事一覧を見る</b></a>
+    </nav>
+  </article>
+
+  <footer>
+    <ul class="site-links">
+      <li><a href="/tools">ツール一覧</a></li>
+      <li><a href="/guides">解説記事</a></li>
+      <li><a href="/templates">テンプレート</a></li>
+      <li><a href="/about">このサイトについて</a></li>
+      <li><a href="/about#privacy">プライバシーポリシー</a></li>
+      <li><a href="/about#contact">お問い合わせ</a></li>
+    </ul>
+    <p class="must">記事中の数字はわかりやすくした例です。実際の費用の分け方や経営上の判断は、会社の決算書や社内の資料、会計の専門家にご確認ください。</p>
+    <p>この記事は2026年12月時点の情報をもとにした一般的な解説です。</p>
+  </footer>
+</div>
+<script src="/site.js" defer></script>
+</body>
+</html>

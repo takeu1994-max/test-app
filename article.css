@@ -113,3 +113,6 @@ footer .must { color: var(--text); font-weight: 700; font-size: .84rem; border-l
 .post b { display: block; font-size: 1.05rem; line-height: 1.5; margin-top: 6px; }
 .post p { font-size: .88rem; color: var(--sub); margin-top: 4px; line-height: 1.7; }
 .post .more { display: inline-block; margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--accent); }
+
+/* 3列の比較表：左端の項目名が細かく折り返さないよう幅を確保 */
+table.t.lbl th:first-child { width: 5.6em; }
