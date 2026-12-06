@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google アナリティクス（GA4）：ページ閲覧と操作の種類だけを計測します。入力内容・金額は送信しません（詳しくは /about#privacy） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BQPM8NN4F0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BQPM8NN4F0',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta name="theme-color" content="#0f766e">
 <meta name="description" content="会社員の副業・フリーランス向けの確定申告 準備チェックリスト。自分の状況をタップで選ぶだけで、そろえる書類や数字が一覧になり、抜け漏れを確認できます。無料・登録不要で、税額の計算は行いません。">
 <title>確定申告 準備チェックリスト｜副業・フリーランスの抜け漏れ確認</title>
@@ -184,7 +187,7 @@
   }
 </style>
 </head>
-<body>
+<body data-tool="checklist">
 <header class="site-header">
   <a class="brand" href="/tools"><img src="/favicon.svg" alt="" width="26" height="26"><span>カイケイラボ</span></a>
   <nav class="site-nav" aria-label="サイト内メニュー">
@@ -219,7 +222,7 @@
       <ul class="cats" id="cats"></ul>
       <div class="tools-row">
         <button type="button" class="btn ghost" id="onlyTodo" aria-pressed="false">未確認だけ表示</button>
-        <button type="button" class="btn ghost" id="copyTodo">未確認をコピー</button>
+        <button type="button" class="btn ghost" id="copyTodo" data-track-complete="copy_todo">未確認をコピー</button>
       </div>
       <div class="tools-row" style="margin-top:8px">
         <button type="button" class="btn plain" id="resetChecks">チェックを全解除</button>

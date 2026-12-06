@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google アナリティクス（GA4）：ページ閲覧と操作の種類だけを計測します。入力内容・金額は送信しません（詳しくは /about#privacy） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BQPM8NN4F0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BQPM8NN4F0',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta name="theme-color" content="#0f766e">
 <meta name="description" content="副業・フリーランスの収入と経費を月ごとに記録できる無料メモ。報酬・源泉徴収された額・経費を入れるだけで年間合計と月ごとの流れが分かり、確定申告の準備に役立ちます。データは端末内に保存し、バックアップも可能。">
 <title>副業・フリーランスの収入・経費メモ｜月別に記録して年間合計</title>
@@ -182,7 +185,7 @@
   }
 </style>
 </head>
-<body>
+<body data-tool="income_memo">
 <header class="site-header">
   <a class="brand" href="/tools"><img src="/favicon.svg" alt="" width="26" height="26"><span>カイケイラボ</span></a>
   <nav class="site-nav" aria-label="サイト内メニュー">
@@ -250,7 +253,7 @@
       <p class="tip" id="tip">棒をタップすると、その月の金額を表示します。</p>
 
       <div class="actions">
-        <button type="button" class="btn primary" id="copyBtn">年間のまとめをコピー</button>
+        <button type="button" class="btn primary" id="copyBtn" data-track-complete="copy_summary">年間のまとめをコピー</button>
         <button type="button" class="btn plain" id="clearYear">この年の入力を消去</button>
       </div>
       <a class="calc-link" href="/">報酬から源泉徴収額の目安を出す（逆算電卓）→</a>
@@ -261,8 +264,8 @@
       <p class="lead">記録はこの端末のブラウザ内だけに保存されています。ブラウザのデータ消去などで消えることがあるため、ときどき書き出して保存しておきましょう。別の端末へ移すときにも使えます。</p>
       <p class="bk-status" id="bkStatus" role="status">まだ入力がありません。</p>
       <div class="actions">
-        <button type="button" class="btn primary" id="exportFile">ファイルに書き出す</button>
-        <button type="button" class="btn ghost" id="exportCopy">テキストでコピー</button>
+        <button type="button" class="btn primary" id="exportFile" data-track-complete="backup_export">ファイルに書き出す</button>
+        <button type="button" class="btn ghost" id="exportCopy" data-track-complete="backup_export">テキストでコピー</button>
       </div>
       <div class="actions">
         <button type="button" class="btn plain" id="importFile">ファイルから読み込む</button>

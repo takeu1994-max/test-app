@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google アナリティクス（GA4）：ページ閲覧と操作の種類だけを計測します。入力内容・金額は送信しません（詳しくは /about#privacy） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BQPM8NN4F0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BQPM8NN4F0',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta name="theme-color" content="#0f766e">
 <meta name="google-site-verification" content="29AXkTcW_plHHTxzrz6V1L3mPrGlWEqQ3Caj-TuU4uw" />
 <meta name="description" content="フリーランス・副業向けの無料計算ツール。報酬額から消費税・源泉徴収税（10.21%、100万円超は20.42%）・振込額を計算し、欲しい手取り額から請求額を逆算できます。登録不要でスマホからすぐ使えます。">
@@ -192,7 +195,7 @@
 }
 </script>
 </head>
-<body>
+<body data-tool="calculator">
 <header class="site-header">
   <a class="brand" href="/tools"><img src="/favicon.svg" alt="" width="26" height="26"><span>カイケイラボ</span></a>
   <nav class="site-nav" aria-label="サイト内メニュー">
@@ -298,8 +301,8 @@
         </tbody>
       </table>
       <div class="actions">
-        <button type="button" class="btn primary" id="copyBtn">内訳をコピー</button>
-        <button type="button" class="btn ghost" id="saveBtn">履歴に保存</button>
+        <button type="button" class="btn primary" id="copyBtn" data-track-complete="copy_result">内訳をコピー</button>
+        <button type="button" class="btn ghost" id="saveBtn" data-track-complete="save_history">履歴に保存</button>
       </div>
     </div>
 

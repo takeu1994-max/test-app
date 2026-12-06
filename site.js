@@ -187,4 +187,64 @@
       slot.appendChild(el("p", "", "お問い合わせフォームは準備中です。公開までしばらくお待ちください。"));
     }
   });
+  // ---------- アクセス解析（GA4）のイベント ----------
+  // 送るのは「どの操作をしたか」を表す決まった英字の名前だけです。
+  // 入力した金額・メモ・チェックの中身・コピーした文字などは、絶対に送りません。
+  //   tool_start     … ツールで最初に入力・選択したとき（1ページ表示につき1回）
+  //   tool_complete  … 結果のコピー／チェック100%／バックアップの書き出し など（操作の種類ごとに1回）
+  //   template_click … テンプレート紹介ページ・販売ページへのリンクを押したとき
+  //   article_to_tool… 解説記事からツールへのリンクを押したとき
+  function track(name, params) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name, params); } catch (e) {}
+  }
+  var TOOL = document.body.getAttribute("data-tool"); // calculator / invoice_check / income_memo / checklist
+  var started = false;
+  var completed = {};
+  function complete(method) {
+    if (!TOOL || completed[method]) return;
+    completed[method] = true;
+    track("tool_complete", { tool: TOOL, method: method });
+  }
+  if (TOOL) {
+    var onStart = function (e) {
+      if (started) return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("[data-share], header, nav, footer")) return;
+      var ok = e.type === "click" ? t.closest("button") : t.closest("input, select, textarea");
+      if (!ok) return;
+      started = true;
+      track("tool_start", { tool: TOOL });
+    };
+    ["input", "change", "click"].forEach(function (type) { document.addEventListener(type, onStart, true); });
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest && e.target.closest("[data-track-complete]");
+      if (b) complete(b.getAttribute("data-track-complete"));
+    });
+    // チェック100%：「すべて確認できました」の表示が、操作のあとに出たときだけ記録（読み込み時の表示は数えません）
+    var allDone = document.getElementById("allDone");
+    if (allDone && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (started && !allDone.hidden) complete("all_checked");
+      }).observe(allDone, { attributes: true, attributeFilter: ["hidden"] });
+    }
+  }
+  var TOOL_PATHS = { "/": "calculator", "/invoice-check": "invoice_check", "/income-memo": "income_memo", "/checklist": "checklist" };
+  var isArticle = /^\/guides(\/|$)/.test(location.pathname);
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (x) { return; }
+    var path = u.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
+    if (u.origin === location.origin && /^\/templates(\/|$)/.test(path) || /(^|\.)booth\.pm$/.test(u.hostname)) {
+      var placement = a.closest("[data-buy]") ? "buy_button"
+        : a.closest(".promo-box") ? "promo_card"
+        : a.closest("header, nav, footer") ? "nav" : "link";
+      track("template_click", { placement: placement, destination: u.origin === location.origin ? "templates_page" : "booth" });
+    }
+    if (isArticle && u.origin === location.origin && TOOL_PATHS[path]) {
+      track("article_to_tool", { tool: TOOL_PATHS[path] });
+    }
+  });
 })();
